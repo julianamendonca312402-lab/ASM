@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book Anticonvulsivantes 2026</title>
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #fdbb2d;
+            --bg: #f4f7f6;
+            --card: #ffffff;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- TELA DE ACESSO --- */
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 { color: var(--primary); margin-bottom: 20px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px; /* Evita zoom automático no iPhone */
+        }
+
+        .btn-access {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* --- CONTEÚDO DO E-BOOK --- */
+        #main-content {
+            display: none; /* Escondido até o login */
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .user-bar {
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        .section-title {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 30px 0 15px 0;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .med-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .med-name {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+        }
+
+        .info { margin-bottom: 5px; font-size: 0.95rem; }
+        .info b { color: #555; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .med-name { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2>E-book Premium</h2>
+            <p>Identifique-se para aceder ao guia</p>
+            <input type="text" id="name" placeholder="Nome Completo">
+            <input type="number" id="age" placeholder="Idade">
+            <select id="profession">
+                <option value="">Selecione a Profissão</option>
+                <option value="Médico">Médico(a)</option>
+                <option value="Enfermeiro">Enfermeiro(a)</option>
+                <option value="Farmacêutico">Farmacêutico(a)</option>
+                <option value="Estudante">Estudante</option>
+                <option value="Outro">Outro</option>
+            </select>
+            <button class="btn-access" onclick="startApp()">ACEDER AO CONTEÚDO</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1 style="margin:0;">Anticonvulsivantes</h1>
+            <p style="margin:5px 0 0; opacity: 0.8;">Compêndio Farmacológico 2026</p>
+        </header>
+
+        <div class="container">
+            <div class="user-bar" id="userInfo"></div>
+
+            <p>Os anticonvulsivantes são essenciais para a estabilização da atividade elétrica cerebral. Abaixo, a lista completa dos principais fármacos:</p>
+
+            <div class="section-title">1ª Geração (Clássicos)</div>
+
+            <div class="med-card">
+                <span class="med-name">Fenitoína (Hidantal)</span>
+                <div class="info"><b>Indicação:</b> Crises focais e tônico-clônicas.</div>
+                <div class="info"><b>Vias:</b> VO, IV.</div>
+                <div class="info"><b>Dosagem:</b> 300-400 mg/dia.</div>
+                <div class="info"><b>Ação:</b> Início IV 5-30min; VO pico 1.5-12h.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Fenobarbital (Gardenal)</span>
+                <div class="info"><b>Indicação:</b> Crises neonatais e tônico-clônicas.</div>
+                <div class="info"><b>Vias:</b> VO, IM, IV.</div>
+                <div class="info"><b>Dosagem:</b> 100-300 mg/dia.</div>
+                <div class="info"><b>Ação:</b> Meia-vida longa (até 100h).</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Etossuximida</span>
+                <div class="info"><b>Indicação:</b> Específica para crises de ausência.</div>
+                <div class="info"><b>Vias:</b> VO.</div>
+                <div class="info"><b>Dosagem:</b> 500-1500 mg/dia.</div>
+            </div>
+
+            <div class="section-title">2ª Geração (Modernos)</div>
+
+            <div class="med-card">
+                <span class="med-name">Ácido Valproico (Depakene)</span>
+                <div class="info"><b>Indicação:</b> Amplo espectro (Ausência, Mioclónicas).</div>
+                <div class="info"><b>Vias:</b> VO, IV.</div>
+                <div class="info"><b>Dosagem:</b> 15-60 mg/kg/dia.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Carbamazepina (Tegretol)</span>
+                <div class="info"><b>Indicação:</b> Crises focais e Neuralgia do Trigémeo.</div>
+                <div class="info"><b>Vias:</b> VO.</div>
+                <div class="info"><b>Dosagem:</b> 600-1200 mg/dia.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Levetiracetam (Keppra)</span>
+                <div class="info"><b>Indicação:</b> Crises focais e generalizadas.</div>
+                <div class="info"><b>Vias:</b> VO, IV.</div>
+                <div class="info"><b>Dosagem:</b> 1000-3000 mg/dia.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Lamotrigina</span>
+                <div class="info"><b>Indicação:</b> Crises focais e Lennox-Gastaut.</div>
+                <div class="info"><b>Vias:</b> VO.</div>
+                <div class="info"><b>Dosagem:</b> 100-500 mg/dia.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Topiramato</span>
+                <div class="info"><b>Indicação:</b> Crises generalizadas e enxaqueca.</div>
+                <div class="info"><b>Vias:</b> VO.</div>
+                <div class="info"><b>Dosagem:</b> 200-400 mg/dia.</div>
+            </div>
+
+            <div class="section-title">3ª Geração e Específicos</div>
+
+            <div class="med-card">
+                <span class="med-name">Lacosamida (Vimpat)</span>
+                <div class="info"><b>Indicação:</b> Crises focais de difícil controlo.</div>
+                <div class="info"><b>Vias:</b> VO, IV.</div>
+                <div class="info"><b>Dosagem:</b> 200-400 mg/dia.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Canabidiol (CBD)</span>
+                <div class="info"><b>Indicação:</b> Crises refratárias (Dravet/Lennox).</div>
+                <div class="info"><b>Vias:</b> VO (Solução).</div>
+                <div class="info"><b>Dosagem:</b> 5-20 mg/kg/dia.</div>
+            </div>
+
+            <div class="med-card">
+                <span class="med-name">Cenobamato</span>
+                <div class="info"><b>Indicação:</b> Crises focais não controladas.</div>
+                <div class="info"><b>Vias:</b> VO.</div>
+                <div class="info"><b>Dosagem:</b> 12.5-200 mg/dia.</div>
+            </div>
+
+            <div class="section-title">Urgência (Benzodiazepínicos)</div>
+
+            <div class="med-card" style="border-left: 5px solid red;">
+                <span class="med-name">Diazepam / Midazolam</span>
+                <div class="info"><b>Indicação:</b> Estado de mal epiléptico (crise aguda).</div>
+                <div class="info"><b>Vias:</b> IV, Retal, IM, Bucal.</div>
+                <div class="info"><b>Ação:</b> Imediata (1-5 min).</div>
+            </div>
+
+            <div class="disclaimer">
+                <b>AVISO:</b> Este e-book é para fins informativos. A alteração de doses ou medicação sem orientação médica pode ser fatal.
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Guia Médico Digital<br>Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        function startApp() {
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const prof = document.getElementById('profession').value;
+
+            if(!name || !age || !prof) {
+                alert('Por favor, preencha todos os campos para continuar.');
+                return;
+            }
+
+            // Esconde login e mostra e-book
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            
+            // Personaliza a barra do usuário
+            document.getElementById('userInfo').innerHTML = 
+                `<strong>Leitor:</strong> ${name} | <strong>Idade:</strong> ${age} anos | <strong>Profissão:</strong> ${prof}`;
+            
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
